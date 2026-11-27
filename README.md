@@ -1,6 +1,10 @@
 # Silnik 3D Z
 
-Projekt w C++ do laboratorium 7 z grafiki komputerowej. FreeGLUT otwiera okno, obsługuje zdarzenia i dostarcza gotowe bryły. GLM oblicza macierz rzutowania, a OpenGL rysuje scenę.
+Silnik 3D w C++ do przedmiotu Podstawy Grafiki Komputerowej. Aktualne demo pokazuje geometrię z laboratorium 8. FreeGLUT otwiera okno i obsługuje zdarzenia, GLM oblicza macierz rzutowania, a OpenGL rysuje scenę.
+
+- [Laboratorium 7](https://github.com/Kamilowebski/pro-3dengine/releases/tag/lab-07) pokazuje pętlę silnika, dwa rzuty i bryły FreeGLUT.
+- [Laboratorium 8](https://github.com/Kamilowebski/pro-3dengine/releases/tag/lab-08) pokazuje osiem trybów rysowania, sześcian indeksowany i literę Z.
+- [Dokumentacja techniczna laboratorium 8](docs/laboratorium-08.md) opisuje implementację, test i pokaz na obronie.
 
 ## Uruchomienie w CLionie na Windows
 
@@ -42,16 +46,16 @@ cmake --build build
 
 - [`Engine.hpp`](src/Engine.hpp) zawiera `EngineConfig`. Przed uruchomieniem można ustawić rozmiar i tryb okna, rzut, kolor tła, tempo animacji, obsługę wejścia, podwójne buforowanie i test głębokości. Pole `depthBuffer` steruje użyciem bufora Z, którego przydział zależy od formatu okna wybranego przez sterownik.
 - [`Engine.cpp`](src/Engine.cpp) tworzy okno i rejestruje funkcje zwrotne. FreeGLUT wywołuje je po naciśnięciu klawisza, ruchu myszy, zmianie rozmiaru okna albo upływie czasu. Wskaźnik `active_` pozwala funkcjom zwrotnym odwołać się do działającego obiektu `Engine`.
-- `tick()` mierzy czas od poprzedniej aktualizacji, wywołuje `update()`, zgłasza odrysowanie i ustawia kolejny timer. Demo obraca bryły o 35° na sekundę, więc zmiana limitu FPS zmienia płynność, a prędkość obrotu jest liczona w stopniach na sekundę.
+- `tick()` mierzy czas od poprzedniej aktualizacji, wywołuje `update()`, zgłasza odrysowanie i ustawia kolejny timer. Kąt obrotu sześcianu rośnie o 35° na sekundę, więc zmiana limitu FPS wpływa na płynność, a prędkość obrotu wynika z czasu między aktualizacjami.
 - `display()` czyści bufory, oblicza w GLM macierz rzutu z aktualnymi proporcjami okna i wywołuje `draw()`. Bufor Z przechowuje głębokość fragmentów, dzięki czemu OpenGL może odrzucić fragmenty zasłonięte przez bliższą geometrię. Przy podwójnym buforowaniu gotową klatkę pokazuje `glutSwapBuffers()`.
-- [`Primitives.cpp`](src/Primitives.cpp) udostępnia sześcian, kulę i czajnik w wersji pełnej lub siatkowej. [`main.cpp`](src/main.cpp) definiuje `Demo : public Engine` i ustala pozycje, kolory i obroty brył. `glPushMatrix()` i `glPopMatrix()` ograniczają transformacje każdej bryły do niej samej.
+- [`main.cpp`](src/main.cpp) definiuje `Demo : public Engine` i obsługuje sterowanie. [`Lab8Scene.cpp`](src/Lab8Scene.cpp) rozstawia przykłady na planszy. [`Geometry.cpp`](src/Geometry.cpp) rysuje je z tablic wierzchołków, kolorów, normalnych i indeksów.
 - `Esc` wywołuje `glutLeaveMainLoop()`. Zamknięcie okna krzyżykiem również kończy pętlę FreeGLUT. Program wraca wtedy do `main()`, a lokalny obiekt `Demo` jest niszczony.
 
 ## Pokaz na obronie
 
-1. Uruchom demo. Porównaj dwa żółte sześciany. Mają ten sam rozmiar w scenie i różnią się współrzędną Z. W perspektywie bliższy wydaje się większy. Naciśnij `O`, żeby pokazać oba w tej samej skali, i `P`, żeby wrócić do perspektywy.
-2. Naciśnij `1`, a potem `3`. Pokaż zmianę ustawionego FPS na pasku tytułu. Wyjaśnij, że kąt obrotu zależy od czasu między aktualizacjami.
-3. Przeciągnij scenę myszą, przywróć widok przez `R`, zmień rozmiar okna i przełącz pełny ekran klawiszem `F`. Na koniec zamknij program przez `Esc`.
+1. W górnych dwóch rzędach pokaż, jak różne tryby OpenGL łączą kolejne wierzchołki. Porównaj odcinki, linię łamaną i pętlę.
+2. Na dole pokaż obracający się sześcian i wyjaśnij, jak tablica indeksów opisuje trójkąty. W literze Z wskaż trzy przekształcone sześciany.
+3. Obróć scenę myszą. Porównaj rzuty klawiszami `O` i `P`, ustaw zmienny FPS klawiszami `1`–`3` i zamknij program przez `Esc`.
 
 ## Źródła
 

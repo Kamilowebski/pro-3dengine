@@ -1,5 +1,5 @@
 #include "Engine.hpp"
-#include "Primitives.hpp"
+#include "Lab8Scene.hpp"
 
 #include <GL/freeglut.h>
 
@@ -8,7 +8,16 @@
 #include <string>
 
 class Demo final : public Engine {
+public:
+    Demo() : Engine(demoConfig()) {}
+
 private:
+    static EngineConfig demoConfig() {
+        EngineConfig config;
+        config.title = "Silnik 3D Z - Lab 8 - perspektywa - limit 60 FPS";
+        return config;
+    }
+
     void update(float seconds) override {
         angle_ = std::fmod(angle_ + 35.0f * seconds, 360.0f);
     }
@@ -18,32 +27,7 @@ private:
         glRotatef(pitch_, 1.0f, 0.0f, 0.0f);
         glRotatef(yaw_, 0.0f, 1.0f, 0.0f);
 
-        // These two cubes have the same size but sit at different depths.
-        drawCube(-2.35f, 0.65f, 2.0f);
-        drawCube(2.35f, 0.65f, -2.0f);
-
-        glPushMatrix();
-        glTranslatef(-0.85f, -1.65f, 0.0f);
-        glRotatef(angle_, 0.0f, 1.0f, 0.0f);
-        glColor3f(0.38f, 0.86f, 1.0f);
-        Primitives::sphere(0.7, true);
-        glPopMatrix();
-
-        glPushMatrix();
-        glTranslatef(1.25f, -1.65f, 0.0f);
-        glRotatef(angle_, 0.0f, 1.0f, 0.0f);
-        glColor3f(1.0f, 0.49f, 0.57f);
-        Primitives::teapot(0.8, true);
-        glPopMatrix();
-    }
-
-    void drawCube(float x, float y, float z) const {
-        glPushMatrix();
-        glTranslatef(x, y, z);
-        glRotatef(angle_, 0.0f, 1.0f, 0.0f);
-        glColor3f(1.0f, 0.76f, 0.35f);
-        Primitives::cube(1.5, true);
-        glPopMatrix();
+        scene_.draw(angle_);
     }
 
     void keyPressed(unsigned char key) override {
@@ -61,7 +45,7 @@ private:
 
         const auto mode = projection() == Projection::Perspective
             ? "perspektywa" : "ortogonalne";
-        const auto title = std::string("Silnik 3D Z - ") + mode + " - limit "
+        const auto title = std::string("Silnik 3D Z - Lab 8 - ") + mode + " - limit "
             + std::to_string(framesPerSecond()) + " FPS";
         glutSetWindowTitle(title.c_str());
     }
@@ -84,6 +68,7 @@ private:
         mouseY_ = y;
     }
 
+    Lab8Scene scene_;
     float angle_ = 25.0f;
     float pitch_ = 0.0f;
     float yaw_ = 0.0f;

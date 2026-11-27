@@ -1,6 +1,7 @@
 #pragma once
 
 #include <chrono>
+#include <string>
 
 enum class Projection { Perspective, Orthographic };
 
@@ -17,6 +18,7 @@ struct EngineConfig {
     float clearRed = 0.07f;
     float clearGreen = 0.09f;
     float clearBlue = 0.14f;
+    std::string title = "Silnik 3D Z";
 };
 
 class Engine {

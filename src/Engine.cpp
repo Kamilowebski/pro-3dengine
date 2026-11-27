@@ -32,7 +32,7 @@ int Engine::run(int argc, char** argv) {
     }
     glutInitDisplayMode(displayMode);
     glutInitWindowSize(config_.width, config_.height);
-    if (glutCreateWindow("Silnik 3D Z - Laboratorium 7") < 1) {
+    if (glutCreateWindow(config_.title.c_str()) < 1) {
         return 1;
     }
 
