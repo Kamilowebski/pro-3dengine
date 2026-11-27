@@ -2,12 +2,25 @@
 
 Projekt w C++ do laboratorium 7 z grafiki komputerowej. FreeGLUT otwiera okno, obsługuje zdarzenia i dostarcza gotowe bryły. GLM oblicza macierz rzutowania, a OpenGL rysuje scenę.
 
-## Uruchomienie na Windows
+## Uruchomienie w CLionie na Windows
 
-Otwórz terminal **MSYS2 UCRT64** w folderze projektu. Zainstaluj kompilator i biblioteki, a potem zbuduj program:
+Ścieżki poniżej zakładają instalację MSYS2 w `C:/msys64`. Jeśli brakuje kompilatora lub bibliotek, uruchom poniższą komendę w terminalu **MSYS2 UCRT64**.
 
 ```sh
-pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-freeglut mingw-w64-ucrt-x86_64-glm
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-freeglut mingw-w64-ucrt-x86_64-glm
+```
+
+1. Otwórz folder projektu w CLionie przez **File → Open**. CLion wczyta `CMakeLists.txt`.
+2. W **Settings → Build, Execution, Deployment → Toolchains** dodaj toolchain **MinGW** i ustaw **Toolset** na `C:/msys64/ucrt64`. W **C++ Compiler** powinien pojawić się `C:/msys64/ucrt64/bin/g++.exe`. Możesz użyć CMake i Ninja wbudowanych w CLiona. [Instrukcja JetBrains dla Windows](https://www.jetbrains.com/help/clion/quick-tutorial-on-configuring-clion-on-windows.html)
+3. W **Settings → Build, Execution, Deployment → CMake** wybierz ten toolchain w profilu **Debug**. W polu **CMake options** wpisz `-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64` i zatwierdź. [Profile CMake w CLionie](https://www.jetbrains.com/help/clion/cmake-profile.html)
+4. Na górnym pasku wybierz konfigurację `engine_z` i kliknij **Run ▶**. Jeśli Windows zgłosi brak biblioteki DLL, w **Run → Edit Configurations → engine_z → Environment variables** ustaw `Path=C:\msys64\ucrt64\bin;$Path$`. [Konfiguracje uruchomieniowe w CLionie](https://www.jetbrains.com/help/clion/run-debug-configuration.html#environment-variables)
+
+### Uruchomienie z terminala
+
+W terminalu **MSYS2 UCRT64**, w folderze projektu, użyj tych poleceń.
+
+```sh
+pacman -S --needed mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
 cmake -S . -B build -G Ninja
 cmake --build build
 ./build/engine_z.exe
