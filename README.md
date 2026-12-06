@@ -6,29 +6,38 @@ Silnik 3D w C++ do przedmiotu Podstawy Grafiki Komputerowej. Aktualne demo pokaz
 - [Laboratorium 8](https://github.com/Kamilowebski/pro-3dengine/releases/tag/lab-08) pokazuje osiem trybów rysowania, sześcian indeksowany i literę Z.
 - [Dokumentacja techniczna laboratorium 8](docs/laboratorium-08.md) opisuje implementację, test i pokaz na obronie.
 
-## Uruchomienie w CLionie na Windows
+## Budowanie i uruchamianie
 
-Ścieżki poniżej zakładają instalację MSYS2 w `C:/msys64`. Jeśli brakuje kompilatora lub bibliotek, uruchom poniższą komendę w terminalu **MSYS2 UCRT64**.
+Potrzebujesz CMake 3.16 lub nowszego, kompilatorów C i C++17 oraz sterownika OpenGL. Przy pierwszej konfiguracji CMake pobiera z GitHuba przypięte wersje FreeGLUT i GLM. Kolejne konfiguracje w tym samym katalogu budowania korzystają z pobranych źródeł.
 
-```sh
-pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-freeglut mingw-w64-ucrt-x86_64-glm
-```
+### Windows i CLion
 
-1. Otwórz folder projektu w CLionie przez **File → Open**. CLion wczyta `CMakeLists.txt`.
-2. W **Settings → Build, Execution, Deployment → Toolchains** dodaj toolchain **MinGW** i ustaw **Toolset** na `C:/msys64/ucrt64`. W **C++ Compiler** powinien pojawić się `C:/msys64/ucrt64/bin/g++.exe`. Możesz użyć CMake i Ninja wbudowanych w CLiona. [Instrukcja JetBrains dla Windows](https://www.jetbrains.com/help/clion/quick-tutorial-on-configuring-clion-on-windows.html)
-3. W **Settings → Build, Execution, Deployment → CMake** wybierz ten toolchain w profilu **Debug**. W polu **CMake options** wpisz `-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64` i zatwierdź. [Profile CMake w CLionie](https://www.jetbrains.com/help/clion/cmake-profile.html)
-4. Na górnym pasku wybierz konfigurację `engine_z` i kliknij **Run ▶**. Jeśli Windows zgłosi brak biblioteki DLL, w **Run → Edit Configurations → engine_z → Environment variables** ustaw `Path=C:\msys64\ucrt64\bin;$Path$`. [Konfiguracje uruchomieniowe w CLionie](https://www.jetbrains.com/help/clion/run-debug-configuration.html#environment-variables)
+1. Otwórz folder projektu w CLionie przez **File → Open**.
+2. W **Settings → Build, Execution, Deployment → Toolchains** wybierz **Bundled MinGW**. Możesz też wskazać własny kompilator MinGW, np. z MSYS2 UCRT64. [Instrukcja JetBrains](https://www.jetbrains.com/help/clion/quick-tutorial-on-configuring-clion-on-windows.html)
+3. Wybierz konfigurację `engine_z` i kliknij **Run ▶**.
 
-### Uruchomienie z terminala
-
-W terminalu **MSYS2 UCRT64**, w folderze projektu, użyj tych poleceń.
+Jeśli masz już CMake, MinGW i `mingw32-make` w ścieżce systemowej, możesz też zbudować wersję Release z terminala.
 
 ```sh
-pacman -S --needed mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
-cmake -S . -B build -G Ninja
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ./build/engine_z.exe
 ```
+
+Wersję zbudowaną przez MinGW możesz przenieść jako sam plik `engine_z.exe` na zgodny komputer z Windows i działającym sterownikiem OpenGL. FreeGLUT i biblioteki uruchomieniowe MinGW są linkowane statycznie.
+
+### Linux
+
+Na Debianie i Ubuntu zainstaluj narzędzia oraz nagłówki systemowe OpenGL i X11.
+
+```sh
+sudo apt install build-essential cmake libgl-dev libglu1-mesa-dev libx11-dev
+cmake -S . -B build
+cmake --build build
+./build/engine_z
+```
+
+Test geometrii wymaga dostępu do wyświetlacza. Uruchom `ctest --output-on-failure` w katalogu `build`.
 
 ## Sterowanie
 
